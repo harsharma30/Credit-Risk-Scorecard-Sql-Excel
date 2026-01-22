@@ -1,0 +1,29 @@
+-- Borrowers
+CREATE TABLE Borrowers (
+    borrower_id INT PRIMARY KEY,
+    age INT,
+    gender VARCHAR(10),
+    income INT,
+    employment_type VARCHAR(20),
+    credit_history_years INT
+);
+
+-- Loans
+CREATE TABLE Loans (
+    loan_id INT PRIMARY KEY,
+    borrower_id INT,
+    loan_amount INT,
+    interest_rate DECIMAL(4,2),
+    loan_term INT,
+    loan_start_date DATE
+);
+
+-- Payments
+CREATE TABLE Payments (
+    payment_id INT PRIMARY KEY,
+    loan_id INT,
+    due_date DATE,
+    payment_date DATE,
+    amount_due INT,
+    amount_paid INT
+);
